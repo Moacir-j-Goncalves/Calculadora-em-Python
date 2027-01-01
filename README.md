@@ -1,4 +1,4 @@
-# 🧮 Calculadora em Python
+# 🧮 Calculadora em Python 
 
 <p align="center">
   **Uma calculadora desktop desenvolvida com Python e Tkinter.**
