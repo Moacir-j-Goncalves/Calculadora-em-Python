@@ -1,10 +1,20 @@
 
 import ast
 import operator
+import math
 
 
 # ============================================================
-# 1. OPERAÇÕES MATEMÁTICAS PERMITIDAS
+# 1. CONFIGURAÇÕES DE SEGURANÇA
+# ============================================================
+
+TAMANHO_MAXIMO = 200
+NOS_MAXIMOS = 100
+VALOR_MAXIMO = 1e100
+
+
+# ============================================================
+# 2. OPERAÇÕES MATEMÁTICAS PERMITIDAS
 # ============================================================
 
 OPERADORES = {
@@ -17,7 +27,7 @@ OPERADORES = {
 
 
 # ============================================================
-# 2. OPERAÇÕES UNÁRIAS
+# 3. OPERAÇÕES UNÁRIAS
 # ============================================================
 
 OPERADORES_UNARIOS = {
@@ -27,21 +37,40 @@ OPERADORES_UNARIOS = {
 
 
 # ============================================================
-# 3. AVALIAÇÃO DA EXPRESSÃO
+# 4. VALIDAÇÃO DOS RESULTADOS
+# ============================================================
+
+def validar_numero(valor):
+    """Verifica se o resultado é um número válido."""
+
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+        raise ValueError("Valor numérico inválido.")
+
+    if abs(valor) > VALOR_MAXIMO:
+        raise ValueError("Resultado excede o limite permitido.")
+
+    if isinstance(valor, float) and not math.isfinite(valor):
+        raise ValueError("Resultado numérico inválido.")
+
+    return valor
+
+
+# ============================================================
+# 5. AVALIAÇÃO DA EXPRESSÃO
 # ============================================================
 
 def avaliar_no(no):
     """Avalia somente expressões matemáticas permitidas."""
 
-    # Verifica se o valor é numérico
+    # Valores numéricos
     if isinstance(no, ast.Constant):
 
         if isinstance(no.value, (int, float)) and not isinstance(no.value, bool):
-            return no.value
+            return validar_numero(no.value)
 
         raise ValueError("Valor inválido.")
 
-    # Operações binárias: +, -, *, / e %
+    # Operações binárias
     if isinstance(no, ast.BinOp):
 
         tipo_operador = type(no.op)
@@ -52,9 +81,11 @@ def avaliar_no(no):
         esquerda = avaliar_no(no.left)
         direita = avaliar_no(no.right)
 
-        return OPERADORES[tipo_operador](esquerda, direita)
+        resultado = OPERADORES[tipo_operador](esquerda, direita)
 
-    # Operações unárias: + e -
+        return validar_numero(resultado)
+
+    # Operações unárias
     if isinstance(no, ast.UnaryOp):
 
         tipo_operador = type(no.op)
@@ -64,18 +95,39 @@ def avaliar_no(no):
 
         valor = avaliar_no(no.operand)
 
-        return OPERADORES_UNARIOS[tipo_operador](valor)
+        resultado = OPERADORES_UNARIOS[tipo_operador](valor)
+
+        return validar_numero(resultado)
 
     raise ValueError("Expressão inválida.")
 
 
 # ============================================================
-# 4. FUNÇÃO PRINCIPAL DE CÁLCULO
+# 6. FUNÇÃO PRINCIPAL DE CÁLCULO
 # ============================================================
 
 def calcular_expressao(expressao):
-    """Recebe uma expressão e retorna o resultado."""
+    """Recebe uma expressão matemática e retorna o resultado."""
 
-    arvore = ast.parse(expressao, mode="eval")
+    if not isinstance(expressao, str):
+        raise ValueError("A expressão deve ser um texto.")
+
+    expressao = expressao.strip()
+
+    if not expressao:
+        raise ValueError("Digite uma expressão.")
+
+    if len(expressao) > TAMANHO_MAXIMO:
+        raise ValueError("Expressão muito longa.")
+
+    try:
+        arvore = ast.parse(expressao, mode="eval")
+
+    except (SyntaxError, ValueError, RecursionError) as erro:
+        raise ValueError("Expressão matemática inválida.") from erro
+
+    # Limita a quantidade de elementos da expressão
+    if sum(1 for _ in ast.walk(arvore)) > NOS_MAXIMOS:
+        raise ValueError("Expressão muito complexa.")
 
     return avaliar_no(arvore.body)

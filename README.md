@@ -1,77 +1,57 @@
-# 🧮 Calculadora em Python 
+# 🧮 Calculadora em Python
 
-<p align="center">
-  **Uma calculadora desktop desenvolvida com Python e Tkinter.**
-</p>
+Uma calculadora desenvolvida em **Python**, utilizando **Tkinter** para a interface gráfica e uma estrutura modular para organização do código.
 
-## 📌 Sobre o projeto
+O projeto foi desenvolvido com foco em boas práticas de programação, organização, segurança na avaliação de expressões matemáticas e testes automatizados.
 
-Este projeto consiste no desenvolvimento de uma calculadora com interface gráfica utilizando **Python e Tkinter**, biblioteca nativa do Python para criação de aplicações desktop.
+## 🚀 Funcionalidades
 
-A aplicação permite realizar operações matemáticas por meio de uma interface visual com botões numéricos, operadores e uma tela para exibição dos valores e resultados.
-
-O projeto foi desenvolvido como prática de programação, com foco em lógica computacional, manipulação de eventos, funções e construção de interfaces gráficas.
-
-## ✨ Funcionalidades
-
-- Interface gráfica desenvolvida com Tkinter.
-- Entrada de números por meio de botões.
-- Operações de adição (+).
-- Operações de subtração (-).
-- Operações de multiplicação (*).
-- Operações de divisão (/).
-- Operador de módulo (%).
-- Botão para limpar os valores inseridos.
-- Exibição dos resultados na tela.
-- Identidade visual personalizada.
-
-## 🖥️ Interface da aplicação
-
-A interface utiliza uma combinação de cores para organizar os elementos e facilitar a utilização.
-
-**Paleta de cores:**
-
-| Cor | Código |
-|---|---|
-| Preto | `#3B3B3B` |
-| Branco | `#FEFFFF` |
-| Azul escuro | `#38576B` |
-| Cinza claro | `#ECEFF1` |
-| Laranja | `#FFAB40` |
+- Operações de adição, subtração, multiplicação e divisão.
+- Cálculo de módulo.
+- Suporte a expressões matemáticas com parênteses.
+- Operações com números positivos e negativos.
+- Validação de expressões matemáticas.
+- Tratamento de erros, incluindo divisão por zero.
+- Avaliação de expressões utilizando a biblioteca `ast`, sem utilizar `eval()`.
+- Testes automatizados com `unittest`.
 
 ## 🛠️ Tecnologias utilizadas
 
-| Tecnologia | Aplicação |
-|---|---|
-| Python | Linguagem principal |
-| Tkinter | Construção da interface gráfica |
-| ttk | Componentes complementares da interface |
-| Git | Controle de versão |
-| GitHub | Hospedagem do código-fonte |
-| Visual Studio Code | Ambiente de desenvolvimento |
+- **Python 3.12+**
+- **Tkinter** – Interface gráfica.
+- **AST** – Análise e avaliação segura de expressões.
+- **Unittest** – Testes automatizados.
+- **Git e GitHub** – Versionamento do projeto.
 
-## 📂 Estrutura do projeto
+## 📁 Estrutura do projeto
 
 ```text
 Calculadora-em-Python/
 │
-├── Main.py
+├── src/
+│   ├── config.py
+│   ├── main.py
+│   ├── __init__.py
+│   │
+│   ├── interface/
+│   │   ├── __init__.py
+│   │   ├── botoes.py
+│   │   └── janela.py
+│   │
+│   └── logica/
+│       ├── __init__.py
+│       └── operacoes.py
+│
+├── tests/
+│   ├── __init__.py
+│   └── test_operacoes.py
+│
 ├── README.md
+├── requirements.txt
 └── .gitignore
 ```
 
-### Descrição dos arquivos
-
-- `Main.py`: contém a implementação da interface gráfica, funções de cálculo e inicialização da aplicação.
-- `README.md`: documentação do projeto.
-- `.gitignore`: define os arquivos que não devem ser enviados ao Git.
-
 ## 💻 Como executar o projeto
-
-### Pré-requisitos
-
-- Python 3 instalado.
-- Tkinter disponível na instalação do Python.
 
 ### 1. Clone o repositório
 
@@ -79,61 +59,63 @@ Calculadora-em-Python/
 git clone https://github.com/Moacir-j-Goncalves/Calculadora-em-Python.git
 ```
 
-### 2. Acesse a pasta
+### 2. Entre na pasta do projeto
 
 ```bash
 cd Calculadora-em-Python
 ```
 
-### 3. Execute a aplicação
+### 3. Execute a calculadora
+
+Na pasta raiz do projeto, execute:
 
 ```bash
-python Main.py
+python -m src.main
 ```
 
-No Windows, caso necessário, utilize:
+## 🧪 Executando os testes
+
+O projeto utiliza `unittest` para verificar o funcionamento das operações matemáticas.
+
+Para executar todos os testes, utilize:
 
 ```bash
-py Main.py
+python -m unittest discover -s tests -v
 ```
 
-A janela da calculadora será aberta automaticamente.
+Os testes verificam:
 
-## 📚 Conhecimentos aplicados
+- Soma.
+- Subtração.
+- Multiplicação.
+- Divisão.
+- Módulo.
+- Parênteses.
+- Números negativos.
+- Divisão por zero.
+- Expressões vazias.
+- Operações não permitidas.
+- Entradas inválidas.
+- Valores booleanos.
 
-Durante o desenvolvimento, foram trabalhados conceitos fundamentais de programação:
+## 🔒 Segurança e validação
 
-- Lógica de programação.
-- Estruturas condicionais e funções.
-- Manipulação de variáveis.
-- Programação orientada a eventos.
-- Criação e organização de interfaces gráficas.
-- Manipulação de componentes Tkinter.
-- Utilização de funções de callback.
-- Controle de versão com Git e GitHub.
+A avaliação das expressões matemáticas utiliza o módulo `ast` do Python, permitindo analisar e executar somente operações previamente autorizadas.
 
-## 🚧 Melhorias futuras
+O projeto não utiliza `eval()`, evitando a execução direta de código arbitrário inserido pelo usuário.
 
-O projeto pode evoluir com novas funcionalidades:
+## 📚 Organização do código
 
-- Implementação de avaliação segura de expressões matemáticas.
-- Suporte à utilização pelo teclado.
-- Histórico de operações.
-- Melhorias de responsividade e dimensionamento.
-- Tratamento aprimorado de entradas inválidas.
-- Separação entre interface gráfica e lógica de cálculo.
-- Testes automatizados.
+O projeto está dividido em módulos com responsabilidades específicas:
 
-## 👨‍💻 Desenvolvedor
+| Diretório/arquivo | Responsabilidade |
+|---|---|
+| `src/main.py` | Inicialização da aplicação |
+| `src/config.py` | Configurações gerais |
+| `src/interface/` | Interface gráfica |
+| `src/logica/` | Operações matemáticas |
+| `tests/` | Testes automatizados |
 
-**Moacir Gonçalves**
+## 🎯 Objetivo do projeto
 
-Estudante de Técnico de Desenvolvimento de Sistemas, interessado em Desenvolvimento de Software, Python, Dados e Automação.
-
-- GitHub: [Moacir-j-Goncalves](https://github.com/Moacir-j-Goncalves)
-
----
-
-<p align="center">
-  **Desenvolvido com Python 🐍**
-</p>
+Este projeto faz parte da minha jornada de aprendizado em **Desenvolvimento de Sistemas**, aplicando conceitos de Python, programação modular
